@@ -1,0 +1,65 @@
+PREFIX ncit:<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+PREFIX roo: <http://www.cancerdata.org/roo/>
+PREFIX ro: <http://www.radiomics.org/RO/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?patient ?survivalNumeric ?cTNumeric ?cNNumeric ?cMNumeric ?diagnosisDate
+WHERE { 
+    ?patient a ncit:C16960 ;
+     		roo:P100008 ?diseaseObj ;
+      		roo:P100026 ?survivalObj .
+    #Survival
+	?survivalObj a ?survival.
+    ?survival rdfs:subClassOf roo:C100014.
+    FILTER(?survival!=roo:C100014 && !ISBLANK(?survival)).
+    VALUES (?survival ?survivalNumeric) {
+	    (roo:C000000 "0"^^xsd:int )
+	    (roo:C000001 "1"^^xsd:int )
+    }
+    
+   	#Stage
+    ?diseaseObj 	roo:P100244 ?cTObj ;
+             		roo:P100242 ?cNObj ;
+             		roo:P100241 ?cMObj ;
+             		roo:P100251 ?diagnosisDateObj.
+    
+    #Tstage
+    ?cTObj a ncit:C48885 ; 
+        	a ?cT.
+    ?cT rdfs:subClassOf ncit:C48885.
+    FILTER(?cT!=ncit:C48885 && !ISBLANK(?cT)).
+    VALUES (?cT ?cTNumeric) {
+	    (ncit:C48720 "1"^^xsd:int )
+	    (ncit:C48724 "2"^^xsd:int )
+	    (ncit:C48728 "3"^^xsd:int )
+	    (ncit:C48732 "4"^^xsd:int )
+    }
+    
+    #Nstage
+    ?cNObj 	a ncit:C48884 ;
+        	a ?cN.
+    ?cN rdfs:subClassOf ncit:C48884.
+    FILTER(?cN!=ncit:C48884 && !ISBLANK(?cN)).
+    VALUES (?cN ?cNNumeric) {
+	    (ncit:C48705 "0"^^xsd:int )
+	    (ncit:C48706 "1"^^xsd:int )
+	    (ncit:C48786 "2"^^xsd:int )
+	    (ncit:C48714 "3"^^xsd:int )
+    }
+
+    #Mstage
+    ?cMObj 	a ncit:C48883 ;
+        	a ?cM.
+    ?cM rdfs:subClassOf ncit:C48883.
+    FILTER(?cM!=ncit:C48883 && !ISBLANK(?cM)).
+    VALUES (?cM ?cMNumeric) {
+	    (ncit:C48699 "0"^^xsd:int )
+	    (ncit:C48700 "1"^^xsd:int )
+    }
+
+     ?diagnosisDateObj roo:P100041 ?diagnosisDate.
+    
+} 
+LIMIT 1000
