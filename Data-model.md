@@ -26,7 +26,7 @@ _For patients with non-small-cell-lung-cancer:_
 * _- Date of Diagnosis_
 * _- Survival at two years (true or false)_
 
-[sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/20kChallenge/files/20kchallenge.csv).
+[sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/20kChallenge/files/20kChallenge_data.csv).
 
 ## 2. Create a copy of the ROO, add project specific entities 
 1. Using Protégé load the ROO 
