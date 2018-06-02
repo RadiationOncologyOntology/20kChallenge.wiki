@@ -12,7 +12,7 @@ Elements
 
 ## Artifacts
 * Data model: [20kChallenge_datamodel.ttl](files/20kChallenge_datamodel.ttl)
-* Sample data in csv: [/20kChallenge_data.csv](files/20kChallenge_data.csv)
+* Sample data in csv: [20kChallenge_data.csv](files/20kChallenge_data.csv)
 * Mapping file for D2RQ and the csv file: [20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)
 * Sample data mapped in ttl: [20kChallenge_data.ttl](files/20kChallenge_data.ttl)
 * SPARQL query to retrieve data in a matrix: [20kChallenge.sparql](files/20kChallenge.sparql)
