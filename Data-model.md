@@ -20,13 +20,12 @@ In our example the request was for the following data elements:
 
 _For patients with non-small-cell-lung-cancer:_
 
-* _- T stage_
-* _- N Stage_
-* _- M Stage_
-* _- Date of Diagnosis_
-* _- Survival at two years (true or false)_
-
-[sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/20kChallenge/files/20kChallenge_data.csv).
+* _T stage_
+* _N Stage_
+* _M Stage_
+* _Date of Diagnosis_
+* _Survival at two years (true or false)_
+[sample data](files/20kChallenge_data.csv).
 
 ## 2. Create a copy of the ROO, add project specific entities 
 1. Using Protégé load the ROO 
