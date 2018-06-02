@@ -11,7 +11,7 @@ Elements
 * Survival at two years [true (1) or false (0)]
 
 ## Artifacts
-* Data model: [](files/20kChallenge_datamodel.ttl)
+* Data model: [20kChallenge_datamodel.ttl](files/20kChallenge_datamodel.ttl)
 * Sample data in csv: [](files/20kChallenge_data.csv)
 * Mapping file for D2RQ and the csv file: ![](files/20kChallenge_mapping.ttl)
 * Sample data mapped in ttl: ![](files/20kChallenge_data.ttl)
