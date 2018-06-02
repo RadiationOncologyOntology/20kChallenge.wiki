@@ -12,10 +12,10 @@ Elements
 
 ## Artifacts
 * Data model: [20kChallenge_datamodel.ttl](files/20kChallenge_datamodel.ttl)
-* Sample data in csv: [](files/20kChallenge_data.csv)
-* Mapping file for D2RQ and the csv file: ![](files/20kChallenge_mapping.ttl)
-* Sample data mapped in ttl: ![](files/20kChallenge_data.ttl)
-* SPARQL query to retrieve data in a matrix: ![](files/20kChallenge.sparql)
+* Sample data in csv: [/20kChallenge_data.csv](files/20kChallenge_data.csv)
+* Mapping file for D2RQ and the csv file: [20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)
+* Sample data mapped in ttl: [20kChallenge_data.ttl](files/20kChallenge_data.ttl)
+* SPARQL query to retrieve data in a matrix: [20kChallenge.sparql](files/20kChallenge.sparql)
 
 ## Data Model visualization
 * Go to http://sparql.cancerdata.org/ld-vowl 
@@ -36,13 +36,13 @@ Something like the picture below should appear
 * RDF store 
 
 ## Convert csv to triples 
-* Put the csv ![](files/20kChallenge_data.csv) on your local system
-* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the right folder where the csv is located. 
-* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o 20kChallenge_data.ttl -f TURTLE 20kChallenge_mapping.ttl) and upload 20kChallenge_data.ttl to your RDF store . 
-* Validate the result with the following SPARQL query: ![](files/20kChallenge.sparql)
+* Put the csv [20kChallenge_data.csv](files/20kChallenge_data.csv) on your local system
+* Modify the mapping file ([20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)) with the right folder where the csv is located. 
+* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o 20kChallenge_data.ttl -f TURTLE 20kChallenge_mapping.ttl) and upload 20kChallenge_data.ttl to your RDF store. 
+* Validate the result with the following SPARQL query: [20kChallenge.sparql](files/20kChallenge.sparql)
 
 ## Convert database to triples 
-* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the database connection and your column names. 
+* Modify the mapping file ([20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)) with the database connection and your column names. 
 
 
 
