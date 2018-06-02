@@ -11,8 +11,8 @@ Elements
 * Survival at two years [true (1) or false (0)]
 
 ## Artifacts
-* Data model: ![20kChallenge_datamodel.ttl](files/20kChallenge_datamodel.ttl)
-* Sample data in csv: ![](files/20kChallenge_data.csv)
+* Data model: [](files/20kChallenge_datamodel.ttl)
+* Sample data in csv: [](files/20kChallenge_data.csv)
 * Mapping file for D2RQ and the csv file: ![](files/20kChallenge_mapping.ttl)
 * Sample data mapped in ttl: ![](files/20kChallenge_data.ttl)
 * SPARQL query to retrieve data in a matrix: ![](files/20kChallenge.sparql)
@@ -42,7 +42,7 @@ Something like the picture below should appear
 * Validate the result with the following SPARQL query: ![](files/20kChallenge.sparql)
 
 ## Convert database to triples 
-* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the database connection and your column names (see ). 
+* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the database connection and your column names. 
 
 
 
