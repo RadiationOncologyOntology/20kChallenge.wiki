@@ -1,24 +1,23 @@
 This page describes the data model and associated artifacts to be used in the 20kChallenge project
 
-What is being delivered
-* A project specific data model in TTL
-* A visualization of the project specific data model 
-* A mapping file for D2RQ for a CSV sample data file
+## Information model
+The 20k challenge will learn a model from the following data
+Inclusion: Non-small-cell-lung-cancer
+Elements
+* T stage [1,2,3,4]
+* N Stage [0,1,2,3]
+* M Stage [0,1]
+* Date of Diagnosis [e.g."2012-01-25"]
+* Survival at two years [true (1) or false (0)]
 
-## Prerequisites
-* JDBC driver for csv: ([csvjdbc](http://csvjdbc.sourceforge.net/))
-* Database to RDF mapping engine ([D2RQ](http://d2rq.org/))
-* JDBC driver for csv jar included in the lib\db-drivers folder of D2RQ
+## Artifacts
+* Data model: ![](files/20kChallenge_datamodel.ttl)
+* Sample data in csv: ![](files/20kChallenge_data.csv)
+* Mapping file for D2RQ and the csv file: ![](files/20kChallenge_mapping.ttl)
+* Sample data mapped in ttl: ![](files/20kChallenge_data.ttl)
+* SPARQL query to retrieve data in a matrix: ![](files/20kChallenge.sparql)
 
-## 1. Information model
-_For patients with non-small-cell-lung-cancer:_
-* _T stage[1,2,3,4]_ 
-* _N Stage[0,1,2,3]_ 
-* _M Stage[0,1]_ 
-* _Date of Diagnosis[e.g."2012-01-25"]_
-* _Survival at two years[true or false]_
-
-## 2. Data Model visualization
+## Data Model visualization
 * Go to http://sparql.cancerdata.org/ld-vowl 
 * Fill in your endpoint (e.g. http://sparql.cancerdata.org/namespace/challenge20k/sparql)
 * Click visualize
@@ -30,17 +29,20 @@ _For patients with non-small-cell-lung-cancer:_
 Something like the picture below should appear
 ![](images/challenge20k.PNG)
 
-[sample data](files/20kChallenge_data.csv).
+## Prerequisites to convert csv to triples
+* JDBC driver for csv: ([csvjdbc](http://csvjdbc.sourceforge.net/))
+* Database to RDF mapping engine ([D2RQ](http://d2rq.org/))
+* JDBC driver for csv jar included in the lib\db-drivers folder of D2RQ
+* RDF store 
 
-## 3. D2RQ mapping 
-* Using the VOWL visualization make a mapping file. Example can be found here: [sample mapping](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/mapping.ttl)
-* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o data.ttl -f TURTLE mapping.ttl) and upload to the SPARQL endpoint. An example results can be found here: [target triples](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.ttl).
-* Re-visualize and check (step 4) the data model with LD-VOWL
+## Convert csv to triples 
+* Put the csv ![](files/20kChallenge_data.csv) on your local system
+* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the right folder where the csv is located. 
+* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o 20kChallenge_data.ttl -f TURTLE 20kChallenge_mapping.ttl) and upload 20kChallenge_data.ttl to your RDF store . 
+* Validate the result with the following SPARQL query: ![](files/20kChallenge.sparql)
 
-## 4. Artifacts 
-* OWL: A project specific data model in OWL
-* LD-VOWL: A visualization of the project specific data model for non OWL experts
-* D2RQ, CSV and TURTLE: Source data, mapping, target triples 
+## Convert database to triples 
+* Modify the mapping file (![](files/20kChallenge_mapping.ttl)) with the database connection and your column names (see ). 
 
 
 
