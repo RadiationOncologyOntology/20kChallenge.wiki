@@ -4,11 +4,12 @@ This page describes the data model and associated artifacts to be used in the 20
 The 20k challenge will learn a model from the following data
 Inclusion: Non-small-cell-lung-cancer
 Elements
-* T stage [1,2,3,4]
+* T stage [Tx, Tis, 1,2,3,4]
 * N Stage [0,1,2,3]
 * M Stage [0,1]
 * Date of Diagnosis [e.g."2012-01-25"]
 * Survival at two years [true (1) or false (0)]
+Non of the data elements are mandatory except the inclusion criteria.
 
 ## Artifacts
 * Data model: [20kChallenge_datamodel.ttl](files/20kChallenge_datamodel.ttl)
