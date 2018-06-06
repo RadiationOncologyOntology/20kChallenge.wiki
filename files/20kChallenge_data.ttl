@@ -12,140 +12,362 @@
 @prefix map:     <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl> .
 @prefix ctcae:   <http://ncicb.nci.nih.gov/xml/owl/EVS/ctcae.owl#> .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/1>
-      a       ncit:C48720 , ncit:C48885 .
-
-roo:P100008
-      a       rdf:Property .
-
-ncit:C48885
-      a       rdfs:Class .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/3>
-      a       ncit:C48884 , ncit:C48786 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/4>
-      a       ncit:C48699 , ncit:C48883 .
-
-ncit:C48883
-      a       rdfs:Class .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/1>
-      a       ncit:C48884 , ncit:C48705 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/2>
-      a       ncit:C48700 , ncit:C48883 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/2>
-      a       ncit:C2926 ;
-      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/2> ;
-      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/2> ;
-      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/2> ;
-      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/2> .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/1>
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/11>
       a       ncit:C25164 ;
-      roo:P100041 "2012-01-01"^^xsd:date .
+      roo:P100041 "2015-01-01"^^xsd:date .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/3>
-      a       ncit:C48885 , ncit:C48728 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/4>
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/19>
       a       ncit:C2926 ;
-      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/4> ;
-      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/4> ;
-      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/4> ;
-      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/4> .
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/19> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/19> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/19> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/19> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/19> .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/3>
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/7>
       a       ncit:C25164 ;
-      roo:P100041 "2014-04-16"^^xsd:date .
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/17>
+      a       ncit:C48885 , ncit:C48738 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/6>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/6> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/6> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/6> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/6> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/6> .
 
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/2>
       a       ncit:C16960 ;
       roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/2> ;
-      roo:P100026 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/2> .
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/2> .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/4>
-      a       roo:C000000 , roo:C100014 .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/5>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/2>
-      a       roo:C100014 , roo:C000001 .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/11>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/11> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/11> .
 
-roo:P100026
-      a       rdf:Property .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/18>
+      a       ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/9>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/9> .
 
 roo:P100244
       a       rdf:Property .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/4>
-      a       ncit:C16960 ;
-      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/4> ;
-      roo:P100026 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/4> .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/11>
+      a       ncit:C28108 , ncit:C141461 .
 
-roo:P100242
-      a       rdf:Property .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/19>
+      a       ncit:C48883 .
 
 ncit:C2926
-      a       rdfs:Class .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/2>
-      a       ncit:C48724 , ncit:C48885 .
-
-ncit:C25164
       a       rdfs:Class .
 
 rdf:type
       a       rdf:Property .
 
-roo:C100014
-      a       rdfs:Class .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/6>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
 
-ncit:C48884
-      a       rdfs:Class .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/16>
+      a       ncit:C48885 , ncit:C48738 .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/4>
-      a       ncit:C48714 , ncit:C48884 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/2>
-      a       ncit:C48884 , ncit:C48706 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/3>
-      a       ncit:C48699 , ncit:C48883 .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/1>
-      a       ncit:C2926 ;
-      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/1> ;
-      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/1> ;
-      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/1> ;
-      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/1> .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/3>
-      a       ncit:C2926 ;
-      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/3> ;
-      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/3> ;
-      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/3> ;
-      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/3> .
-
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/4>
-      a       ncit:C48732 , ncit:C48885 .
-
-ncit:C16960
-      a       rdfs:Class .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/12>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
 
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/1>
       a       ncit:C16960 ;
       roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/1> ;
-      roo:P100026 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/1> .
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/1> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/10>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/10> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/10> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/7>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/7> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/7> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/7> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/7> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/7> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/6>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+roo:P100025
+      a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/12>
+      a       ncit:C28108 , ncit:C27971 .
+
+roo:P100028
+      a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/9>
+      a       ncit:C48722 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/17>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/17> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/17> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/17> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/17> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/17> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/9>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/8>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/8> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/8> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/8> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/8> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/8> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/17>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/7>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/10>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/18>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/18> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/18> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/18> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/18> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/18> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/8>
+      a       ncit:C48721 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/8>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/20>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/20> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/20> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/9>
+      a       ncit:C28108 , ncit:C27978 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/18>
+      a       ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/19>
+      a       ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/9>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/9> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/9> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/9> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/9> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/9> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/8>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/10>
+      a       ncit:C28108 , ncit:C28051 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/15>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/15> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/15> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/15> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/15> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/15> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/4>
+      a       ncit:C48703 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/13>
+      a       ncit:C48723 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/1>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/15>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/1>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/10>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/10> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/8>
+      a       ncit:C28108 , ncit:C27977 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/2>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/10>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/6>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/6> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/6> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/16>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/20>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/12>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/12>
+      a       ncit:C48726 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/16>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/16> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/16> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/16> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/16> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/16> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/3>
+      a       ncit:C48699 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/11>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/11> .
 
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/2>
       a       ncit:C25164 ;
       roo:P100041 "2013-03-05"^^xsd:date .
 
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/7>
+      a       ncit:C28108 , ncit:C27970 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/1>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/11>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/20>
+      a       ncit:C28108 , ncit:C27982 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/5>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/5> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/5> .
+
+roo:P100008
+      a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/13>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/13> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/13> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/13> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/13> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/13> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/5>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/2>
+      a       ncit:C48700 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/15>
+      a       ncit:C48885 , ncit:C48738 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/13>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/3>
+      a       ncit:C25164 ;
+      roo:P100041 "2014-04-16"^^xsd:date .
+
+ncit:C28108
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/6>
+      a       ncit:C28108 , ncit:C27968 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/4>
+      a       ncit:C25164 ;
+      roo:P100041 "2016-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/20>
+      a       ncit:C48884 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/4>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/4> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/4> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/12>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/10>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/14>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/14> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/14> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/14> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/14> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/14> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/14>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/14>
+      a       ncit:C48885 , ncit:C48738 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/20>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/20> .
+
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/3>
       a       ncit:C16960 ;
       roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/3> ;
-      roo:P100026 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/3> .
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/3> .
 
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/4>
       a       ncit:C25164 ;
@@ -154,17 +376,430 @@ ncit:C16960
 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/1>
       a       ncit:C48699 , ncit:C48883 .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/3>
-      a       roo:C000000 , roo:C100014 .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/3>
+      a       ncit:C25164 ;
+      roo:P100041 "2018-01-01"^^xsd:date .
 
-<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#survival/1>
-      a       roo:C000000 , roo:C100014 .
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/5>
+      a       ncit:C28108 , ncit:C27967 .
 
-roo:P100241
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/11>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/11>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/11> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/11> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/11> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/11> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/11> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/19>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/1>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/1> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/15>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/19>
+      a       ncit:C28108 .
+
+roo:P100228
       a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/10>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/14>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/14> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/8>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/5>
+      a       ncit:C48884 , ncit:C48718 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/3>
+      a       ncit:C48885 , ncit:C48728 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/11>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/4>
+      a       ncit:C28108 , ncit:C28054 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/14>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/2>
+      a       ncit:C48724 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/2>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/2> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/16>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/20>
+      a       ncit:C48885 , ncit:C48719 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/12>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/12> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/12> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/12> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/12> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/12> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/4>
+      a       ncit:C48714 , ncit:C48884 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/15>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/15> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/19>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/19> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/19> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/7>
+      a       ncit:C48702 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/12>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/9>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/9> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/9> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/3>
+      a       ncit:C28108 , ncit:C27976 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/13>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+roo:P100041
+      a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/1>
+      a       ncit:C48720 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/17>
+      a       ncit:C28108 , ncit:C136485 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/17>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/13>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/3>
+      a       ncit:C48884 , ncit:C48786 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/18>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/18> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/18> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/11>
+      a       ncit:C48725 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/20>
+      a       ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/12>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/12> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/6>
+      a       ncit:C48701 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/8>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/8> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/8> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/16>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/3>
+      a       ncit:C25717 , ncit:C37987 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/3> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/2>
+      a       ncit:C28108 , ncit:C27975 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/10>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/10> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/10> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/10> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/10> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/10> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/18>
+      a       ncit:C25164 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/18>
+      a       ncit:C28108 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/14>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/17>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/17> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/17> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/5>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/2>
+      a       ncit:C48884 , ncit:C48706 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/10>
+      a       ncit:C48885 , ncit:C48738 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/1>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/1> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/1> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/1> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/1> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/1> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/13>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/13> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/16>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/16> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/16> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/1>
+      a       ncit:C28108 , ncit:C27966 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/15>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/4>
+      a       ncit:C25717 , ncit:C37987 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/4> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/7>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/7> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/7> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/15>
+      a       ncit:C28108 , ncit:C27983 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/19>
+      a       ncit:C48884 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/9>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/18>
+      a       ncit:C25717 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/18> .
+
+ncit:C48883
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/7>
+      a       ncit:C48885 , ncit:C95805 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/2>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/2> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/2> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/2> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/2> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/2> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/15>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/9>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/15>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/15> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/15> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/18>
+      a       ncit:C25164 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/5>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/5> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/16>
+      a       ncit:C28108 , ncit:C27984 .
+
+ncit:C25164
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/20>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/20> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/20> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/20> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/20> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/20> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/19>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/19> .
+
+ncit:C48884
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/20>
+      a       ncit:C25164 ;
+      roo:P100041 "2015-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/6>
+      a       ncit:C48885 , ncit:C48738 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/8>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/3>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/3> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/3> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/3> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/3> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/3> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/16>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/14>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/14> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/14> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/17>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/6>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/6> .
 
 roo:P100251
       a       rdf:Property .
 
-roo:P100041
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/17>
+      a       ncit:C48884 , ncit:C48705 .
+
+ncit:C48885
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/16>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/16> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/7>
+      a       ncit:C48884 , ncit:C48705 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/5>
+      a       ncit:C48737 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/4>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/4> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/4> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/4> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/4> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/4> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/13>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/13> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/13> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/13>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/7>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/7> .
+
+roo:P100242
       a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/13>
+      a       ncit:C28108 , ncit:C27979 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/18>
+      a       ncit:C48884 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/17>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/17> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/9>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/4>
+      a       ncit:C48732 , ncit:C48885 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/6>
+      a       ncit:C48884 , ncit:C48718 .
+
+ncit:C16960
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/5>
+      a       ncit:C2926 ;
+      roo:P100025 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/5> ;
+      roo:P100241 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/5> ;
+      roo:P100242 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinN/5> ;
+      roo:P100244 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinT/5> ;
+      roo:P100251 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/5> .
+
+ncit:C25717
+      a       rdfs:Class .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#patient/12>
+      a       ncit:C16960 ;
+      roo:P100008 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#disease/12> ;
+      roo:P100028 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/12> .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#diagnosisDate/19>
+      a       ncit:C25164 ;
+      roo:P100041 "2012-01-01"^^xsd:date .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#clinM/14>
+      a       ncit:C48704 , ncit:C48883 .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatus/8>
+      a       ncit:C25717 , ncit:C28554 ;
+      roo:P100228 <file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#vitalStatusDate/8> .
+
+roo:P100241
+      a       rdf:Property .
+
+<file:///C:/Repositories/20kChallenge.wiki/files/20kChallenge_data.ttl#overallStage/14>
+      a       ncit:C28108 , ncit:C27980 .
