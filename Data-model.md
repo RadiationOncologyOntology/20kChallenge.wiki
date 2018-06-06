@@ -11,6 +11,7 @@ Elements
 * Date of Diagnosis [e.g."2012-01-25"]
 * Date of Follow-up [e.g."2016-01-25"]
 * Vital status at follow-up [dead, alive]
+
 Non of the data elements are mandatory except the inclusion criteria.
 
 ## Artifacts
