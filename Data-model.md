@@ -4,13 +4,13 @@ This page describes the data model and associated artifacts to be used in the 20
 The 20k challenge will learn a model from the following data
 Inclusion: Non-small-cell-lung-cancer
 Elements
-* T stage [Tx, Tis, T0, T1, T1a(mi), T1a, T1b, T1c, T2, T2a, T2b, T3, T4]
+* T stage [Tx, Tis, T0, T1, T1mi, T1a, T1b, T1c, T2, T2a, T2b, T3, T4]
 * N Stage [Nx, N0, N1, N2, N3]
 * M Stage [Mx, M0, M1, M1a, M1b, M1c]
-* Overall Stage [I, IA, Ib, II, IIa, IIb, III, IIIa, IIIb, IV]
+* Overall Stage [0, Occult, I, IA, IA1, IA2, IA3, IB, II, IIA, IIB, III, IIIA, IIIB, IIIC, IV, IVA, IVB]
 * Date of Diagnosis [e.g."2012-01-25"]
-* Survival at two years [true (1) or false (0)]
-
+* Date of Follow-up [e.g."2016-01-25"]
+* Vital status at follow-up [dead, alive]
 Non of the data elements are mandatory except the inclusion criteria.
 
 ## Artifacts
