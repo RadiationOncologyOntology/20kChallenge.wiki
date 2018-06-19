@@ -43,7 +43,7 @@ Something like the picture below should appear
 * Put the csv [20kChallenge_data.csv](files/20kChallenge_data.csv) on your local system
 * Modify the mapping file ([20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)) with the right folder where the csv is located. 
 * Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o 20kChallenge_data.ttl -f TURTLE 20kChallenge_mapping.ttl) and upload 20kChallenge_data.ttl to your RDF store. 
-* Validate the result with the following SPARQL query: [20kChallenge.sparql](files/20kChallenge.sparql)
+* Validate the result with the following SPARQL query: [20kChallenge.sparql](files/20kChallenge.sparql). You need to upload the latest ROO version to your RDF store for this to work (v0.5 on https://bioportal.bioontology.org/ontologies/ROO)
 
 ## Convert database to triples 
 * Modify the mapping file ([20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)) with the database connection and your column names. 
