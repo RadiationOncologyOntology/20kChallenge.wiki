@@ -9,7 +9,7 @@ Elements
 * M Stage [Mx, M0, M1, M1a, M1b, M1c]
 * Overall Stage [0, Occult, I, IA, IA1, IA2, IA3, IB, II, IIA, IIB, III, IIIA, IIIB, IIIC, IV, IVA, IVB]
 * Date of Diagnosis [e.g."2012-01-25"]
-* Date of Follow-up [e.g."2016-01-25"]
+* Date of Follow-up or Death [e.g."2016-01-25"], this is the data of last follow-up of an alive patient or the date of death of a deceased person
 * Vital status at follow-up [dead, alive]
 
 Non of the data elements are mandatory except the inclusion criteria.
