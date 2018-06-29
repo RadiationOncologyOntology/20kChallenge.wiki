@@ -181,7 +181,7 @@ map:clinNmapping a d2rq:TranslationTable;
 	d2rq:translation [ d2rq:databaseValue "N1"; d2rq:rdfValue ncit:C48706; ];	#N1 Stage Finding
 	d2rq:translation [ d2rq:databaseValue "N2"; d2rq:rdfValue ncit:C48786; ];	#N2 Stage Finding
 	d2rq:translation [ d2rq:databaseValue "N3"; d2rq:rdfValue ncit:C48714; ];	#N3 Stage Finding
-	d2rq:translation [ d2rq:databaseValue "Nx"; d2rq:rdfValue ncit:C48718; ];	#N3 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "Nx"; d2rq:rdfValue ncit:C48718; ];	#NX Stage Finding
     .
 	
 ############################################
