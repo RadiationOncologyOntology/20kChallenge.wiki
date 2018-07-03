@@ -22,6 +22,7 @@ Non of the data elements are mandatory except the inclusion criteria.
 * Mapping file for D2RQ and the csv file: [20kChallenge_mapping.ttl](files/20kChallenge_mapping.ttl)
 * Sample data mapped in ttl: [20kChallenge_data.ttl](files/20kChallenge_data.ttl)
 * SPARQL query to retrieve data in a matrix: [20kChallenge_query.sparql](files/20kChallenge_query.sparql)
+* SPARQL query to statistics on the data : [20kChallenge_statistics.sparql](files/20kChallenge_statistics.sparql)
 
 ## Data Model visualization
 * Go to http://sparql.cancerdata.org/ld-vowl 
