@@ -8,7 +8,9 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT 
 ?patientCount
 ?vitalStatusDateMissingCount 
-?survival2yCount
+?survivalMoreThan2yCount
+?survivalLessThan2yCount
+?survivalCensored2yCount
 ?cTStageMissingCount
 ?cT01XStageCount
 ?cT2StageCount
@@ -19,6 +21,9 @@ SELECT
 ?cN1StageCount
 ?cN2StageCount
 ?cN3StageCount
+?cMStageMissingCount
+?cM0XStageCount
+?cM1StageCount
 ?diagnosisDateMissingCount
 ?diagnosis2000Count 
 ?diagnosis2001Count 
@@ -63,13 +68,14 @@ WHERE
     }
 
     # survival 2y count
-    {SELECT (COUNT(?patient) as ?survival2yCount)
+    {SELECT (COUNT(?patient) as ?survivalMoreThan2yCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100028 ?vitalStatusObj .
         ?vitalStatusObj a ncit:C25717 .
         ?vitalStatusObj roo:P100228 ?vitalStatusDateObj .
         ?vitalStatusDateObj roo:P100041 ?vitalStatusDate .
+        ?vitalStatusObj a ?vitalStatusType .
         FILTER(?vitalStatusType!=ncit:C25717) .
         ?patient roo:P100008 ?diseaseObj .
         ?diseaseObj a ?diseaseType .
@@ -80,10 +86,57 @@ WHERE
             + 30.42*(MONTH(?vitalStatusDate)-MONTH(?diseaseDate)) 
             + (DAY(?vitalStatusDate)-DAY(?diseaseDate)))/365.25
             as ?survival)
-        FILTER(?survival>2)
+        FILTER(?survival>=2)
     } GROUP BY ?diseaseType 
     }
 
+    # dead 2y count
+    {SELECT (COUNT(?patient) as ?survivalLessThan2yCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100028 ?vitalStatusObj .
+        ?vitalStatusObj a ncit:C25717 .
+        ?vitalStatusObj roo:P100228 ?vitalStatusDateObj .
+        ?vitalStatusDateObj roo:P100041 ?vitalStatusDate .
+        ?vitalStatusObj a ?vitalStatusType .
+        FILTER(?vitalStatusType!=ncit:C25717) .
+        ?patient roo:P100008 ?diseaseObj .
+        ?diseaseObj a ?diseaseType .
+        ?diseaseObj roo:P100251 ?diseaseDateObj .
+        ?diseaseDateObj roo:P100041 ?diseaseDate .
+        BIND( 
+            (365.25*(YEAR(?vitalStatusDate)-YEAR(?diseaseDate)) 
+            + 30.42*(MONTH(?vitalStatusDate)-MONTH(?diseaseDate)) 
+            + (DAY(?vitalStatusDate)-DAY(?diseaseDate)))/365.25
+            as ?survival)
+        FILTER(?survival<2)
+        FILTER(?vitalStatusType=ncit:C28554)  # deceased patients
+    } GROUP BY ?diseaseType 
+    }
+
+    # censored 2y count
+    {SELECT (COUNT(?patient) as ?survivalCensored2yCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100028 ?vitalStatusObj .
+        ?vitalStatusObj a ncit:C25717 .
+        ?vitalStatusObj roo:P100228 ?vitalStatusDateObj .
+        ?vitalStatusDateObj roo:P100041 ?vitalStatusDate .
+        ?vitalStatusObj a ?vitalStatusType .
+        FILTER(?vitalStatusType!=ncit:C25717) .
+        ?patient roo:P100008 ?diseaseObj .
+        ?diseaseObj a ?diseaseType .
+        ?diseaseObj roo:P100251 ?diseaseDateObj .
+        ?diseaseDateObj roo:P100041 ?diseaseDate .
+        BIND( 
+            (365.25*(YEAR(?vitalStatusDate)-YEAR(?diseaseDate)) 
+            + 30.42*(MONTH(?vitalStatusDate)-MONTH(?diseaseDate)) 
+            + (DAY(?vitalStatusDate)-DAY(?diseaseDate)))/365.25
+            as ?survival)
+        FILTER(?survival<2)
+        FILTER(?vitalStatusType=ncit:C37987)  # alive patients
+    } GROUP BY ?diseaseType 
+    }
 
     # missing cTStage  count
     {    SELECT (COUNT(?patient) as ?cTStageMissingCount)
@@ -234,6 +287,65 @@ WHERE
             ?cNObjType=ncit:C48714 #N3 Stage Finding
         ) .
          } GROUP BY ?diseaseType 
+    }
+
+    # missing cNStage count
+    {    SELECT (COUNT(?patient) as ?cNStageMissingCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+    	?diseaseObj roo:P100242 ?cNObj .
+        MINUS {?cNObj a ncit:C48705}	#N0 Stage Finding
+        MINUS {?cNObj a ncit:C48706}	#N1 Stage Finding
+        MINUS {?cNObj a ncit:C48786}	#N2 Stage Finding
+        MINUS {?cNObj a ncit:C48714}	#N3 Stage Finding
+        MINUS {?cNObj a ncit:C48718}	#NX Stage Finding
+            } GROUP BY ?diseaseType 
+    }
+
+    # M0X stage  count
+    {    SELECT (COUNT(?patient) as ?cM0XStageCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+    	?diseaseObj roo:P100241 ?cMObj .
+        ?cMObj a ?cMObjType
+    	FILTER(
+            ?cMObjType=ncit:C48699 #M0 Stage Finding
+        ||  ?cMObjType=ncit:C48704 #MX Stage Finding
+        ) .
+         } GROUP BY ?diseaseType 
+    }
+
+    # M1 stage  count
+    {    SELECT (COUNT(?patient) as ?cM1StageCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+    	?diseaseObj roo:P100241 ?cMObj .
+        ?cMObj a ?cMObjType
+    	FILTER(
+            ?cMObjType=ncit:C48700 #M1 Stage Finding
+        ||  ?cMObjType=ncit:C48701 #M1a Stage Finding
+        ||  ?cMObjType=ncit:C48702 #M1b Stage Finding
+        ||  ?cMObjType=ncit:C48703 #M1c Stage Finding
+        ) .
+         } GROUP BY ?diseaseType 
+    }
+
+    # missing cMStage  count
+    {    SELECT (COUNT(?patient) as ?cMStageMissingCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+    	?diseaseObj roo:P100241 ?cMObj .
+        MINUS {?cMObj a ncit:C48699}	#M0 Stage Finding
+        MINUS {?cMObj a ncit:C48704}	#MX Stage Finding
+        MINUS {?cMObj a ncit:C48700}	#M1 Stage Finding
+        MINUS {?cMObj a ncit:C48701}	#M1a Stage Finding
+        MINUS {?cMObj a ncit:C48702}	#M1b Stage Finding
+        MINUS {?cMObj a ncit:C48703}	#M1c Stage Finding
+            } GROUP BY ?diseaseType 
     }
 
     # missing disease date count
