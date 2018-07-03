@@ -7,7 +7,10 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT 
 ?patientCount
-?vitalStatusDateMissingCount 
+?survivalMissingCount 
+?vitalStatusMissingCount
+?vitalStatusDateMissingCount
+?diagnosisDateMissingCount
 ?survivalMoreThan2yCount
 ?survivalLessThan2yCount
 ?survivalCensored2yCount
@@ -48,27 +51,69 @@ WHERE
 {
     # Patient count
     { 
-    SELECT (COUNT(?patient) as ?patientCount)
+    SELECT (COUNT(DISTINCT ?patient) as ?patientCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
         ?diseaseObj a ?diseaseType .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
+    { SELECT (count(DISTINCT ?patient) as ?survivalMissingCount)
+    WHERE {
+    { 
     # missing vital status date count
-    {    SELECT (COUNT(?patient) as ?vitalStatusDateMissingCount)
+        ?patient a ncit:C16960 .
+        ?patient roo:P100028 ?vitalStatusObj .
+        ?vitalStatusObj a ncit:C25717 .
+        ?vitalStatusObj roo:P100228 ?vitalStatusDateObj .
+        FILTER NOT EXISTS {?vitalStatusDateObj roo:P100041 ?vitalStatusDate} .
+    } 
+    UNION
+    { 
+    # missing disease date count
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+        ?diseaseObj a ?diseaseType .
+        ?diseaseObj roo:P100251 ?diseaseDateObj .
+        FILTER NOT EXISTS {?diseaseDateObj roo:P100041 ?diseaseDate} .
+    } 
+    UNION
+    {
+    # missing vital status count
+        ?patient a ncit:C16960 .
+        ?patient roo:P100028 ?vitalStatusObj .
+        ?vitalStatusObj a ncit:C25717 .
+        FILTER NOT EXISTS {?vitalStatusObj a ncit:C28554} . #Dead
+        FILTER NOT EXISTS {?vitalStatusObj a ncit:C37987} . #Alive
+    }
+    }
+    } 
+
+    # missing vital status date count
+    {    SELECT (COUNT(DISTINCT ?patient) as ?vitalStatusDateMissingCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100028 ?vitalStatusObj .
         ?vitalStatusObj a ncit:C25717 .
         ?vitalStatusObj roo:P100228 ?vitalStatusDateObj .
         FILTER NOT EXISTS {?vitalStatusDateObj roo:P100041 ?vitalStatusDate} .
-    } GROUP BY ?diseaseType 
+        }  
+    }
+
+    # missing vital status count
+    {    SELECT (COUNT(DISTINCT ?patient) as ?vitalStatusMissingCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100028 ?vitalStatusObj .
+        ?vitalStatusObj a ncit:C25717 .
+        FILTER NOT EXISTS {?vitalStatusObj a ncit:C28554} . #Dead
+        FILTER NOT EXISTS {?vitalStatusObj a ncit:C37987} . #Alive
+        }  
     }
 
     # survival 2y count
-    {SELECT (COUNT(?patient) as ?survivalMoreThan2yCount)
+    {SELECT (COUNT(DISTINCT ?patient) as ?survivalMoreThan2yCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100028 ?vitalStatusObj .
@@ -87,11 +132,11 @@ WHERE
             + (DAY(?vitalStatusDate)-DAY(?diseaseDate)))/365.25
             as ?survival)
         FILTER(?survival>=2)
-    } GROUP BY ?diseaseType 
+    }  
     }
 
     # dead 2y count
-    {SELECT (COUNT(?patient) as ?survivalLessThan2yCount)
+    {SELECT (COUNT(DISTINCT ?patient) as ?survivalLessThan2yCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100028 ?vitalStatusObj .
@@ -111,11 +156,11 @@ WHERE
             as ?survival)
         FILTER(?survival<2)
         FILTER(?vitalStatusType=ncit:C28554)  # deceased patients
-    } GROUP BY ?diseaseType 
+    }  
     }
 
     # censored 2y count
-    {SELECT (COUNT(?patient) as ?survivalCensored2yCount)
+    {SELECT (COUNT(DISTINCT ?patient) as ?survivalCensored2yCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100028 ?vitalStatusObj .
@@ -135,33 +180,33 @@ WHERE
             as ?survival)
         FILTER(?survival<2)
         FILTER(?vitalStatusType=ncit:C37987)  # alive patients
-    } GROUP BY ?diseaseType 
+    }  
     }
 
     # missing cTStage  count
-    {    SELECT (COUNT(?patient) as ?cTStageMissingCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cTStageMissingCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
     	?diseaseObj roo:P100244 ?cTObj .
-    	MINUS {?cTObj a ncit:C48719} . #T0 Stage Finding
-        MINUS {?cTObj a ncit:C48738} . #Tis Stage Finding
-        MINUS {?cTObj a ncit:C48720} . #T1 Stage Finding
-        MINUS {?cTObj a ncit:C48721} . #T1a Stage Finding 
-        MINUS {?cTObj a ncit:C48722} . #T1b Stage Finding
-        MINUS {?cTObj a ncit:C48723} . #T1c Stage Finding
-        MINUS {?cTObj a ncit:C48724} . #T2 Stage Finding
-        MINUS {?cTObj a ncit:C48725} . #T2a Stage Finding
-        MINUS {?cTObj a ncit:C48726} . #T2b Stage Finding
-        MINUS {?cTObj a ncit:C48728} . #T3 Stage Finding
-        MINUS {?cTObj a ncit:C48732} . #T4 Stage Finding
-        MINUS {?cTObj a ncit:C48737} . #TX Stage Finding
-        MINUS {?cTObj a ncit:C95805} . #T1mi Stage Finding
-         } GROUP BY ?diseaseType 
+    	FILTER NOT EXISTS {?cTObj a ncit:C48719} . #T0 Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48738} . #Tis Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48720} . #T1 Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48721} . #T1a Stage Finding 
+        FILTER NOT EXISTS {?cTObj a ncit:C48722} . #T1b Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48723} . #T1c Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48724} . #T2 Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48725} . #T2a Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48726} . #T2b Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48728} . #T3 Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48732} . #T4 Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C48737} . #TX Stage Finding
+        FILTER NOT EXISTS {?cTObj a ncit:C95805} . #T1mi Stage Finding
+         } 
     }
 
     # T01X stage  count
-    {    SELECT (COUNT(?patient) as ?cT01XStageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cT01XStageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -177,12 +222,12 @@ WHERE
         ||  ?cTObjType=ncit:C95805 #T1mi Stage Finding
         ||  ?cTObjType=ncit:C48737 #TX Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
 
     # T2 stage  count
-    {    SELECT (COUNT(?patient) as ?cT2StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cT2StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -193,11 +238,11 @@ WHERE
         ||  ?cTObjType=ncit:C48725 #T2a Stage Finding
         ||  ?cTObjType=ncit:C48726 #T2b Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # T3 stage  count
-    {    SELECT (COUNT(?patient) as ?cT3StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cT3StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -206,11 +251,11 @@ WHERE
     	FILTER(
             ?cTObjType=ncit:C48728 #T3 Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # T4 stage  count
-    {    SELECT (COUNT(?patient) as ?cT4StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cT4StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -219,11 +264,11 @@ WHERE
     	FILTER(
             ?cTObjType=ncit:C48732 #T4 Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # missing cNStage count
-    {    SELECT (COUNT(?patient) as ?cNStageMissingCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cNStageMissingCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -233,11 +278,11 @@ WHERE
         MINUS {?cNObj a ncit:C48786}	#N2 Stage Finding
         MINUS {?cNObj a ncit:C48714}	#N3 Stage Finding
         MINUS {?cNObj a ncit:C48718}	#NX Stage Finding
-            } GROUP BY ?diseaseType 
+            } 
     }
 
     # N0X stage  count
-    {    SELECT (COUNT(?patient) as ?cN0XStageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cN0XStageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -247,11 +292,11 @@ WHERE
             ?cNObjType=ncit:C48705 #N0 Stage Finding
         ||  ?cNObjType=ncit:C48718 #NX Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # N1 stage  count
-    {    SELECT (COUNT(?patient) as ?cN1StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cN1StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -260,11 +305,11 @@ WHERE
     	FILTER(
             ?cNObjType=ncit:C48706 #N1 Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # N2 stage  count
-    {    SELECT (COUNT(?patient) as ?cN2StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cN2StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -273,11 +318,11 @@ WHERE
     	FILTER(
             ?cNObjType=ncit:C48786 #N2 Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # N3 stage  count
-    {    SELECT (COUNT(?patient) as ?cN3StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cN3StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -286,7 +331,7 @@ WHERE
     	FILTER(
             ?cNObjType=ncit:C48714 #N3 Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # missing cNStage count
@@ -295,16 +340,16 @@ WHERE
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
     	?diseaseObj roo:P100242 ?cNObj .
-        MINUS {?cNObj a ncit:C48705}	#N0 Stage Finding
-        MINUS {?cNObj a ncit:C48706}	#N1 Stage Finding
-        MINUS {?cNObj a ncit:C48786}	#N2 Stage Finding
-        MINUS {?cNObj a ncit:C48714}	#N3 Stage Finding
-        MINUS {?cNObj a ncit:C48718}	#NX Stage Finding
-            } GROUP BY ?diseaseType 
+        FILTER NOT EXISTS {?cNObj a ncit:C48705}	#N0 Stage Finding
+        FILTER NOT EXISTS {?cNObj a ncit:C48706}	#N1 Stage Finding
+        FILTER NOT EXISTS {?cNObj a ncit:C48786}	#N2 Stage Finding
+        FILTER NOT EXISTS {?cNObj a ncit:C48714}	#N3 Stage Finding
+        FILTER NOT EXISTS {?cNObj a ncit:C48718}	#NX Stage Finding
+            } 
     }
 
     # M0X stage  count
-    {    SELECT (COUNT(?patient) as ?cM0XStageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cM0XStageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -314,11 +359,11 @@ WHERE
             ?cMObjType=ncit:C48699 #M0 Stage Finding
         ||  ?cMObjType=ncit:C48704 #MX Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # M1 stage  count
-    {    SELECT (COUNT(?patient) as ?cM1StageCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cM1StageCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -330,33 +375,33 @@ WHERE
         ||  ?cMObjType=ncit:C48702 #M1b Stage Finding
         ||  ?cMObjType=ncit:C48703 #M1c Stage Finding
         ) .
-         } GROUP BY ?diseaseType 
+         } 
     }
 
     # missing cMStage  count
-    {    SELECT (COUNT(?patient) as ?cMStageMissingCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?cMStageMissingCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
     	?diseaseObj roo:P100241 ?cMObj .
-        MINUS {?cMObj a ncit:C48699}	#M0 Stage Finding
-        MINUS {?cMObj a ncit:C48704}	#MX Stage Finding
-        MINUS {?cMObj a ncit:C48700}	#M1 Stage Finding
-        MINUS {?cMObj a ncit:C48701}	#M1a Stage Finding
-        MINUS {?cMObj a ncit:C48702}	#M1b Stage Finding
-        MINUS {?cMObj a ncit:C48703}	#M1c Stage Finding
-            } GROUP BY ?diseaseType 
+        FILTER NOT EXISTS {?cMObj a ncit:C48699}	#M0 Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48704}	#MX Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48700}	#M1 Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48701}	#M1a Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48702}	#M1b Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48703}	#M1c Stage Finding
+            } 
     }
 
     # missing disease date count
-    {    SELECT (COUNT(?patient) as ?diagnosisDateMissingCount)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosisDateMissingCount)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
         ?diseaseObj a ?diseaseType .
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         FILTER NOT EXISTS {?diseaseDateObj roo:P100041 ?diseaseDate} .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # -2000 year count
@@ -368,11 +413,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) <= 2000) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2001 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2001Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2001Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -392,11 +437,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2002) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2003 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2003Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2003Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -404,11 +449,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2003) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2004 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2004Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2004Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -416,11 +461,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2004) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2005 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2005Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2005Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -428,11 +473,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2005) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2006 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2006Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2006Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -440,11 +485,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2006) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2007 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2007Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2007Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -452,11 +497,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2007) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2008 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2008Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2008Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -468,7 +513,7 @@ WHERE
     }
 
     # 2009 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2009Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2009Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -476,11 +521,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2009) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2010 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2010Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2010Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -488,11 +533,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2010) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2011 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2011Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2011Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -500,11 +545,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2011) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2012 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2012Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2012Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -512,11 +557,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2012) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2013 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2013Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2013Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -524,11 +569,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2013) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2014 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2014Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2014Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -536,11 +581,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2014) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2015 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2015Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2015Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -548,11 +593,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2015) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2016 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2016Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2016Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -560,11 +605,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2016) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2017 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2017Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2017Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -572,11 +617,11 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2017) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2018 year count
-    {    SELECT (COUNT(?patient) as ?diagnosis2018Count)
+    {    SELECT (COUNT(DISTINCT ?patient) as ?diagnosis2018Count)
     WHERE { 
         ?patient a ncit:C16960 .
         ?patient roo:P100008 ?diseaseObj .
@@ -584,6 +629,6 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2018) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 }
