@@ -452,23 +452,24 @@ WHERE
          } 
     }
 
-    # missing cNStage count
-    {    SELECT (COUNT(?patient) AS ?cNStageMissingCount)
-    WHERE { 
-        ?patient a ncit:C16960 .
-        ?patient roo:P100008 ?diseaseObj .
-    	?diseaseObj roo:P100242 ?cNObj .
-        FILTER NOT EXISTS {?cNObj a ncit:C48705}	#N0 Stage Finding
-        FILTER NOT EXISTS {?cNObj a ncit:C48706}	#N1 Stage Finding
-        FILTER NOT EXISTS {?cNObj a ncit:C48786}	#N2 Stage Finding
-        FILTER NOT EXISTS {?cNObj a ncit:C48714}	#N3 Stage Finding
-        FILTER NOT EXISTS {?cNObj a ncit:C48718}	#NX Stage Finding
-            } 
-    }
-
 ############################################
 # clinical M stage
 ############################################
+
+    # missing cMStage  count
+    {    SELECT (COUNT(DISTINCT ?patient) AS ?cMStageMissingCount)
+    WHERE { 
+        ?patient a ncit:C16960 .
+        ?patient roo:P100008 ?diseaseObj .
+    	?diseaseObj roo:P100241 ?cMObj .
+        FILTER NOT EXISTS {?cMObj a ncit:C48699}	#M0 Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48704}	#MX Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48700}	#M1 Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48701}	#M1a Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48702}	#M1b Stage Finding
+        FILTER NOT EXISTS {?cMObj a ncit:C48703}	#M1c Stage Finding
+            } 
+    }
 
     # M0X stage  count
     {    SELECT (COUNT(DISTINCT ?patient) AS ?cM0XStageCount)
@@ -498,21 +499,6 @@ WHERE
         ||  ?cMObjType=ncit:C48703 #M1c Stage Finding
         ) .
          } 
-    }
-
-    # missing cMStage  count
-    {    SELECT (COUNT(DISTINCT ?patient) AS ?cMStageMissingCount)
-    WHERE { 
-        ?patient a ncit:C16960 .
-        ?patient roo:P100008 ?diseaseObj .
-    	?diseaseObj roo:P100241 ?cMObj .
-        FILTER NOT EXISTS {?cMObj a ncit:C48699}	#M0 Stage Finding
-        FILTER NOT EXISTS {?cMObj a ncit:C48704}	#MX Stage Finding
-        FILTER NOT EXISTS {?cMObj a ncit:C48700}	#M1 Stage Finding
-        FILTER NOT EXISTS {?cMObj a ncit:C48701}	#M1a Stage Finding
-        FILTER NOT EXISTS {?cMObj a ncit:C48702}	#M1b Stage Finding
-        FILTER NOT EXISTS {?cMObj a ncit:C48703}	#M1c Stage Finding
-            } 
     }
 
 ############################################
