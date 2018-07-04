@@ -8,9 +8,6 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT 
 ?patientCount
 ?survivalMissingCount 
-?vitalStatusMissingCount
-?vitalStatusDateMissingCount
-?diagnosisDateMissingCount
 ?survivalMoreThan2yCount
 ?survivalLessThan2yCount
 ?survivalCensored2yCount
@@ -47,6 +44,8 @@ SELECT
 ?diagnosis2016Count
 ?diagnosis2017Count
 ?diagnosis2018Count
+?vitalStatusMissingCount
+?vitalStatusDateMissingCount
 WHERE
 {
     # Patient count
@@ -425,7 +424,7 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2001) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2002 year count
@@ -509,7 +508,7 @@ WHERE
         ?diseaseObj roo:P100251 ?diseaseDateObj .
         ?diseaseDateObj roo:P100041 ?diseaseDate .
         FILTER (year(?diseaseDate) = 2008) .
-    } GROUP BY ?diseaseType 
+    } 
     }
 
     # 2009 year count
