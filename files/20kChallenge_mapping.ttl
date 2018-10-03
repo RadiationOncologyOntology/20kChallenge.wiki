@@ -29,8 +29,8 @@
 
 map:database a d2rq:Database;
 	d2rq:jdbcDriver "org.relique.jdbc.csv.CsvDriver";
-	#d2rq:jdbcDSN "jdbc:relique:csv:C:/Repositories/20kChallenge.wiki/files";
-	d2rq:jdbcDSN "jdbc:relique:csv:C:/Users/frank.dankers/Documents/MAASTRO/projects/1. ducat lung/research question 20k/maastro 20k data";    # fill in the directory of the CSV file, use forward slashes!
+	# fill in the directory of the CSV file, use forward slashes!
+	d2rq:jdbcDSN "jdbc:relique:csv:[[full path to csv directory (not the file)]]";
 	.
 
 
