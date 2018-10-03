@@ -1,0 +1,310 @@
+# mapping from postgresql db to triplestore
+#
+# March 2017 Frank Dankers, adapted from design Johan van Soest
+# August 2017 Frank Dankers, Timo Deist, adapted from design Frank Dankers
+
+@prefix map: <> .
+@prefix roo:<http://www.cancerdata.org/roo/>.
+@prefix ncit:<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix jdbc: <http://d2rq.org/terms/jdbc/> .
+@prefix uo: <http://purl.obolibrary.org/obo/>.
+@prefix icd: <http://purl.bioontology.org/ontology/ICD10/>.
+@prefix icdcm: <http://purl.bioontology.org/ontology/ICD10CM/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix ctcae: <http://ncicb.nci.nih.gov/xml/owl/EVS/ctcae.owl#>.
+@prefix fma: <http://purl.org/sig/ont/fma/>.
+
+############################################
+# csv connection
+############################################
+
+map:database a d2rq:Database;
+	d2rq:jdbcDriver "org.relique.jdbc.csv.CsvDriver";
+	d2rq:jdbcDSN "jdbc:relique:csv:C:/Repositories/20kChallenge.wiki/files"; 
+    #FILL IN THE DIRECTORY OF THE CSV FILE
+	.	
+############################################
+# Patient
+############################################
+	
+# define patient classmap
+map:patient a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "patient/@@20kChallenge_data.id|urlify@@";
+    d2rq:class ncit:C16960; #patient
+	.
+	
+
+############################################
+# Disease
+############################################
+	
+# define disease classmap
+	map:disease a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "disease/@@20kChallenge_data.id|urlify@@";
+	d2rq:class ncit:C2926; #NSCLC
+	.
+	
+# link patient and disease via has_neoplasm
+map:hasDisease a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:P100008; #has_neoplasm
+	d2rq:refersToClassMap map:disease;
+	.
+
+
+############################################
+# overall stage
+############################################
+
+# define overallStage classmap
+map:overallStage a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "overallStage/@@20kChallenge_data.id|urlify@@";
+  	d2rq:class ncit:C28108; #Disease stage qualifier
+	.
+	
+# link overallStage to disease
+    map:overallStageHasMappingBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:disease;
+	d2rq:property roo:P100025; #has__stage
+	d2rq:refersToClassMap map:overallStage;
+	.
+	
+# link overallStage with overallStageHasMapping translation table 
+map:overallStageHasMapping a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:overallStage;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "20kChallenge_data.stage";
+	d2rq:translateWith map:overallStageMapping;
+	.
+	
+# define overallStageMapping translation table
+map:overallStageMapping a d2rq:TranslationTable;
+    d2rq:translation [ d2rq:databaseValue "0"; d2rq:rdfValue ncit:C28051; ];	#Stage 0 Finding
+	d2rq:translation [ d2rq:databaseValue "Occult"; d2rq:rdfValue ncit:C141461; ];	#Stage Occult Finding
+	d2rq:translation [ d2rq:databaseValue "I"; d2rq:rdfValue ncit:C27966; ];	#Stage I Finding
+    d2rq:translation [ d2rq:databaseValue "IA"; d2rq:rdfValue ncit:C27975; ];	#Stage IA Finding
+    d2rq:translation [ d2rq:databaseValue "IA1"; d2rq:rdfValue ncit:C27983; ];	#Stage IA1 Finding
+    d2rq:translation [ d2rq:databaseValue "IA2"; d2rq:rdfValue ncit:C27984; ];	#Stage IA2 Finding
+    d2rq:translation [ d2rq:databaseValue "IA3"; d2rq:rdfValue ncit:C136485; ];	#Stage IA3 Finding
+	d2rq:translation [ d2rq:databaseValue "IB"; d2rq:rdfValue ncit:C27976; ];	#Stage IB Finding
+    d2rq:translation [ d2rq:databaseValue "II"; d2rq:rdfValue ncit:C28054; ];	#Stage II Finding
+    d2rq:translation [ d2rq:databaseValue "IIA"; d2rq:rdfValue ncit:C27967; ];	#Stage IIA Finding
+	d2rq:translation [ d2rq:databaseValue "IIB"; d2rq:rdfValue ncit:C27968; ];	#Stage IIB Finding
+	d2rq:translation [ d2rq:databaseValue "III"; d2rq:rdfValue ncit:C27970; ];	#Stage III Finding
+    d2rq:translation [ d2rq:databaseValue "IIIA"; d2rq:rdfValue ncit:C27977; ]; #Stage IIIA Finding
+    d2rq:translation [ d2rq:databaseValue "IIIB"; d2rq:rdfValue ncit:C27978; ];	#Stage IIIB Finding
+	d2rq:translation [ d2rq:databaseValue "IIIC"; d2rq:rdfValue ncit:C27982; ];	#Stage IIIC Finding
+	d2rq:translation [ d2rq:databaseValue "IV"; d2rq:rdfValue ncit:C27971; ];	#Stage IV Finding
+    d2rq:translation [ d2rq:databaseValue "IVA"; d2rq:rdfValue ncit:C27979; ]; #Stage IVA Finding
+    d2rq:translation [ d2rq:databaseValue "IVB"; d2rq:rdfValue ncit:C27980; ];	#Stage IVB Finding
+.
+	
+############################################
+# clinical T stage
+############################################
+
+# define clinical T-stage classmap
+map:clinT a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "clinT/@@20kChallenge_data.id|urlify@@";
+  	d2rq:class ncit:C48885; #T stage finding
+	.
+	
+# link clinT to disease
+    map:diseasehasT a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:disease;
+	d2rq:property roo:P100244; #has_clinical_t_stage
+	d2rq:refersToClassMap map:clinT;
+	.
+	
+# link clinT with clinTmapping translation table via clinThasMapping
+map:clinThasMapping a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:clinT;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "20kChallenge_data.t";
+	d2rq:translateWith map:clinTmapping;
+	.
+	
+# define clinTmapping translation table
+map:clinTmapping a d2rq:TranslationTable;
+    d2rq:translation [ d2rq:databaseValue "T0"; d2rq:rdfValue ncit:C48719; ];	#T0 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "Tis"; d2rq:rdfValue ncit:C48738; ];	#Tis Stage Finding
+	d2rq:translation [ d2rq:databaseValue "T1"; d2rq:rdfValue ncit:C48720; ];	#T1 Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T1a"; d2rq:rdfValue ncit:C48721; ];	#T1a Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T1b"; d2rq:rdfValue ncit:C48722; ];	#T1b Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T1c"; d2rq:rdfValue ncit:C48723; ];	#T1c Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T1mi"; d2rq:rdfValue ncit:C95805; ];	#T1mi Stage Finding
+	d2rq:translation [ d2rq:databaseValue "T2"; d2rq:rdfValue ncit:C48724; ];	#T2 Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T2a"; d2rq:rdfValue ncit:C48725; ];	#T2a Stage Finding
+    d2rq:translation [ d2rq:databaseValue "T2b"; d2rq:rdfValue ncit:C48726; ];	#T2b Stage Finding
+	d2rq:translation [ d2rq:databaseValue "T3"; d2rq:rdfValue ncit:C48728; ];	#T3 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "T4"; d2rq:rdfValue ncit:C48732; ];	#T4 Stage Finding
+    d2rq:translation [ d2rq:databaseValue "Tx"; d2rq:rdfValue ncit:C48737; ];	#TX Stage Finding
+    .
+	
+############################################
+# clinical N stage
+############################################
+
+# define clinical N-stage classmap
+map:clinN a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "clinN/@@20kChallenge_data.id|urlify@@";
+  	d2rq:class ncit:C48884; #N stage finding
+	.
+	
+# link clinTNM and clinN via clinTNMhasN
+map:diseasehasN a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:disease;
+	d2rq:property roo:P100242; #has_clinical_n_stage
+	d2rq:refersToClassMap map:clinN;
+	.
+	
+# link clinN with clinNmapping translation table via clinNhasMapping
+map:clinNhasMapping a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:clinN;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "20kChallenge_data.n";
+	d2rq:translateWith map:clinNmapping;
+	.
+	
+# define clinNmapping translation table
+map:clinNmapping a d2rq:TranslationTable;
+	d2rq:translation [ d2rq:databaseValue "N0"; d2rq:rdfValue ncit:C48705; ];	#N0 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "N1"; d2rq:rdfValue ncit:C48706; ];	#N1 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "N2"; d2rq:rdfValue ncit:C48786; ];	#N2 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "N3"; d2rq:rdfValue ncit:C48714; ];	#N3 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "Nx"; d2rq:rdfValue ncit:C48718; ];	#NX Stage Finding
+    .
+	
+############################################
+# clinical M stage
+############################################
+
+# define clinical M-stage classmap
+map:clinM a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "clinM/@@20kChallenge_data.id|urlify@@";
+    d2rq:class ncit:C48883; #M stage finding
+	.
+	
+# link disease and clinM 
+map:diseasehasM a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:disease;
+	d2rq:property roo:P100241; #has_clinical_m_stage
+	d2rq:refersToClassMap map:clinM;
+	.
+	
+# link clinM with clinMmapping translation table via clinMhasMapping
+map:clinMhasMapping a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:clinM;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "20kChallenge_data.m";
+    d2rq:translateWith map:clinMmapping;
+	.
+	
+# define clinMmapping translation table
+map:clinMmapping a d2rq:TranslationTable;
+	d2rq:translation [ d2rq:databaseValue "M0"; d2rq:rdfValue ncit:C48699; ];	#M0 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "M1"; d2rq:rdfValue ncit:C48700; ];	#M1 Stage Finding
+	d2rq:translation [ d2rq:databaseValue "M1a"; d2rq:rdfValue ncit:C48701; ];	#M1a Stage Finding
+	d2rq:translation [ d2rq:databaseValue "M1b"; d2rq:rdfValue ncit:C48702; ];	#M1b Stage Finding
+	d2rq:translation [ d2rq:databaseValue "M1c"; d2rq:rdfValue ncit:C48703; ];	#M1c Stage Finding
+	d2rq:translation [ d2rq:databaseValue "Mx"; d2rq:rdfValue ncit:C48704; ];	#MX Stage Finding
+	.
+	
+	
+############################################
+# Date of diagnosis
+############################################
+	
+# define diagnosisDate classmap
+map:diagnosisDate a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "diagnosisDate/@@20kChallenge_data.id|urlify@@";
+	d2rq:class ncit:C25164; #date
+	.
+
+# link diagnosisDate and disease 
+map:diseaseHasDiagnosisDate a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:disease;
+	d2rq:property roo:P100251; #has_date_of_diagnosis
+	d2rq:refersToClassMap map:diagnosisDate;
+	.
+	
+
+# value diagnosisDate
+map:diagnosisDateValue a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:diagnosisDate;
+	d2rq:property roo:P100041; #at_date_time
+	d2rq:column "20kChallenge_data.date_of_diagnosis";
+	d2rq:datatype xsd:date;
+	.
+	
+
+
+############################################
+# vital status
+############################################
+
+map:vitalStatus a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "vitalStatus/@@20kChallenge_data.id|urlify@@";
+	d2rq:class ncit:C25717;	#vital status
+	.
+	
+# link patient to vital status
+map:vitalStatusBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:P100028;
+	d2rq:refersToClassMap map:vitalStatus;
+	.
+	
+# Set the vital status for the resource
+map:VitalStatusValue a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:vitalStatus;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "20kChallenge_data.vital_status";
+	d2rq:translateWith map:vitalStatusMapping;
+	.
+
+#lookup mapping
+map:vitalStatusMapping a d2rq:TranslationTable;
+    d2rq:translation [ d2rq:databaseValue "alive"; d2rq:rdfValue ncit:C37987; ];
+	d2rq:translation [ d2rq:databaseValue "dead"; d2rq:rdfValue ncit:C28554; ];
+	.	
+
+############################################
+# Date of vital status
+############################################
+	
+# define vitalStatusDate classmap
+map:vitalStatusDate a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "vitalStatusDate/@@20kChallenge_data.id|urlify@@";
+	d2rq:class ncit:C25164; #date
+	.
+
+# link vitalStatusDate and vitalStatus 
+map:vitalStatusDateBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:vitalStatus;
+	d2rq:property roo:P100228; #has_date
+	d2rq:refersToClassMap map:vitalStatusDate;
+	.
+	
+# value vitalStatusDate
+map:vitalStatusDateValue a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:vitalStatusDate;
+	d2rq:property roo:P100041; #at_date_time
+	d2rq:column "20kChallenge_data.date_of_fu";
+	d2rq:datatype xsd:date;
+	.
+	
+
