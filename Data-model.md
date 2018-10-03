@@ -1,9 +1,7 @@
 This page describes the data model and associated artifacts to be used in the 20kChallenge project
 
 ## Information model
-The 20k challenge will learn a model from the following data elements
-
-Inclusion: Non-small-cell-lung-cancer
+The 20k challenge will learn a model from the data elements listed below
 
 Elements
 * T stage [Tx, Tis, T0, T1, T1mi, T1a, T1b, T1c, T2, T2a, T2b, T3, T4]
@@ -13,6 +11,8 @@ Elements
 * Date of Diagnosis [e.g."2012-01-25"]
 * Date of Follow-up or Death [e.g."2016-01-25"], this is the data of last follow-up of an alive patient or the date of death of a deceased person
 * Vital status at follow-up [dead, alive]
+
+Inclusion: Non-small-cell-lung-cancer
 
 Non of the data elements are mandatory except the inclusion criteria.
 
