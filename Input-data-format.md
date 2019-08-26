@@ -19,6 +19,5 @@ id,t,n,m,stage,date_of_diagnosis,date_of_fu,vital_status
 2,T2,N1,M1,IA,2013-03-05,2015-01-01,dead
 3,T3,N2,M0,IB,2014-04-16,2018-01-01,alive
 ```
-Inclusion: non-small cell lung cancer (NSCLC)
-
-None of the data elements are mandatory except the inclusion criteria.
+Inclusion criterion: non-small cell lung cancer (NSCLC)
+None of the data elements are mandatory except the inclusion criterion.
