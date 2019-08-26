@@ -1,4 +1,13 @@
-This short tutorial describes how to load the 20k Challenge example data from a csv file to a local blazegraph endpoint. The Varian Learning Connector (or a comparable distributed learning infrastructure) can then access the data from this local blazegraph endpoint. This tutorial is created for Windows machines with Firefox.
+This short tutorial describes how to transform the 20k Challenge example data from a csv format to RDF triples and upload to a local blazegraph endpoint. The Varian Learning Connector (or a comparable distributed learning infrastructure) could then access the data from this local blazegraph endpoint. This tutorial is created for Windows machines with Firefox.
+
+### Required files
+
+* Sample data in csv: [20kChallenge_data.csv](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_data.csv)
+* D2RQ mapping file to convert csv data to RDF triples: [20kChallenge_mapping.ttl](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_mapping.ttl)
+* Sample data mapped to RDF triples (generated in the tutorial, but given for comparison): [20kChallenge_data.ttl](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_data.ttl)
+* SPARQL query to retrieve data: [20kChallenge_query.sparql](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_query.sparql)
+* SPARQL query to compute statistics on the data: [20kChallenge_statistics.sparql](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_statistics.sparql)
+
 
 ### Installing D2RQ
 
@@ -77,7 +86,7 @@ to start blazegraph with the given settings.
 1. Adjust _d2rLocation_ and _currentFolder_. If mapping file and csv are not in the same folder, adjust their paths.
 1. Execute the bat file. The triples will be located in the file 20kChallenge_data.nt.
 
-### Loading triples into blazegraph endpoint
+### Loading triples into Blazegraph endpoint
 1. Go to Firefox and go to the address: localhost:9999
 1. Go to the tab _Update_. 
 1. If you wish to remove all existing triples before uploading new triples: type DROP ALL, choose type _SPARQL Update_, and click _Update_.
