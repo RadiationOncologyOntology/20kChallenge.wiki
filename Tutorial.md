@@ -14,7 +14,7 @@ This short tutorial describes how to transform the 20k Challenge example data fr
 1. Download d2rq-0.8.1.zip at [http://d2rq.org/](http://d2rq.org/)
 1. Unzip on local machine, e.g., in C:\cat_installation\
 1. Download the JDBC driver for csv (this is necessary for D2RQ to read data from csv files): http://csvjdbc.sourceforge.net/ 
-1. Place the file in C:\cat_installation\d2rq-0.8.1\lib\db-drivers\
+1. Place the JDBC driver in C:\cat_installation\d2rq-0.8.1\lib\db-drivers\
 
 ### Installing Blazegraph
 
