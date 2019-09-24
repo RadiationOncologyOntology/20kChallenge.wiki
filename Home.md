@@ -16,6 +16,7 @@ Participating institutes collect anonymized data in csv files. In each institute
 Machine learning algorithms are deployed at participating hospitals via the Varian Learning Portal (VLP). The VLP sends these algorithms to the Varian Learning Connector which is installed at each participating institute. With permission from the institutes, the algorithms then learn from the data available in the local Blazegraph endpoint. No individual patient data leaves its institute.
 
 The input data format is described [here](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/Input-data-format).  
-A short tutorial for transforming data (following the prescribed input data format) into RDF triples is available [here](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/Tutorial).
+A short tutorial for transforming data (following the prescribed input data format) into RDF triples is available [here](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/Tutorial).  
+The MATLAB code used to deploy the machine learning algorithms via the VLP is available [here](https://github.com/RadiationOncologyOntology/20kChallenge).
 
 
