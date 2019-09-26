@@ -5,7 +5,7 @@ Other csv files with data can be processed in the same way if they closely follo
 ### Required files
 
 * Sample data in csv: [20kChallenge_data.csv](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_data.csv)
-* D2RQ mapping file to convert csv data to RDF triples: [20kChallenge_mapping.ttl](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_mapping.ttl)
+* D2RQ mapping file to convert csv data to RDF triples according to data model: [20kChallenge_mapping.ttl](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_mapping.ttl)
 * Sample data mapped to RDF triples (generated in the tutorial, but given for comparison): [20kChallenge_data.ttl](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_data.ttl)
 * SPARQL query to retrieve data: [20kChallenge_query.sparql](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_query.sparql)
 * SPARQL query to compute statistics on the data: [20kChallenge_statistics.sparql](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/files/20kChallenge_statistics.sparql)
