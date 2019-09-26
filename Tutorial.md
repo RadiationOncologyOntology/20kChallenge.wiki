@@ -1,6 +1,8 @@
-This short tutorial describes how to transform the 20k Challenge example data from a csv format to RDF triples and upload to a local blazegraph endpoint. The Varian Learning Connector (or a comparable distributed learning infrastructure) could then access the data from this local blazegraph endpoint. This tutorial is created for Windows machines with Firefox.
+This short tutorial describes how to transform the 20k Challenge example data from a csv format to RDF triples and upload to a local blazegraph endpoint. The image below displays a visualization of the data model used in this tutorial. The Varian Learning Connector (or a comparable distributed learning infrastructure) could then access the data from this local blazegraph endpoint. This tutorial is created for Windows machines with Firefox.
 
 Other csv files with data can be processed in the same way if they closely follow the formatting requirements described [here](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/Input-data-format). 
+
+![Data model visualization](https://github.com/RadiationOncologyOntology/20kChallenge/wiki/images/mapping_violet.png)
 
 ### Required files
 
